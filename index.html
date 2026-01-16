@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlix - R Programming Series</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap');
+
+        body {
+            background-color: #141414;
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .brand-font {
+            font-family: 'Bebas Neue', cursive;
+            letter-spacing: 2px;
+        }
+
+        .netflix-red {
+            color: #E50914;
+        }
+
+        .bg-netflix-red {
+            background-color: #E50914;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to top, #141414 10%, transparent 90%);
+        }
+
+        .episode-hover:hover {
+            background-color: #333;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141414; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gradient-to-b from-black/80 to-transparent transition-all duration-300" id="navbar">
+        <div class="px-4 md:px-12 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <a href="#" class="brand-font text-3xl md:text-4xl netflix-red">CODEFLIX</a>
+                <ul class="hidden md:flex gap-6 text-sm text-gray-300">
+                    <li class="text-white font-bold cursor-pointer">Home</li>
+                    <li class="hover:text-white cursor-pointer">TV Shows</li>
+                    <li class="hover:text-white cursor-pointer">Movies</li>
+                    <li class="hover:text-white cursor-pointer">My List</li>
+                </ul>
+            </div>
+            <div class="flex items-center gap-6 text-white">
+                <i class="fas fa-search cursor-pointer"></i>
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/R_logo.svg" class="w-8 h-8 rounded bg-white p-1" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative w-full h-[85vh] md:h-screen">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <!-- Hero Content -->
+        <div class="absolute bottom-[20%] left-4 md:left-12 max-w-2xl z-10">
+            <div class="flex items-center gap-4 mb-4">
+                <span class="text-netflix-red font-bold tracking-wider text-sm md:text-base"><i class="fas fa-chart-line mr-2"></i>N SERIES</span>
+                <span class="bg-gray-700/60 px-2 py-0.5 text-xs rounded border border-gray-500">OFFICIAL COURSE</span>
+            </div>
+            
+            <h1 class="brand-font text-6xl md:text-8xl mb-4 leading-none drop-shadow-lg">R PRACTICALS</h1>
+            
+            <div class="flex items-center gap-4 text-gray-300 text-sm mb-6">
+                <span class="text-green-400 font-bold">98% Match</span>
+                <span>2024</span>
+                <span class="border border-gray-500 px-1 text-xs">HD</span>
+                <span>3 Episodes</span>
+            </div>
+
+            <p class="text-lg md:text-xl text-gray-200 mb-8 drop-shadow-md">
+                From basic data types to advanced survival analysis. Follow the journey of statistical computing through 24 intense exercises.
+            </p>
+
+            <div class="flex items-center gap-4">
+                <button onclick="document.getElementById('episodes').scrollIntoView({behavior: 'smooth'})" class="hover:scale-105 transition-transform bg-white text-black px-8 py-3 rounded font-bold text-lg flex items-center gap-3">
+                    <i class="fas fa-play"></i> Start Learning
+                </button>
+                <button class="hover:scale-105 transition-transform bg-gray-500/70 text-white px-8 py-3 rounded font-bold text-lg flex items-center gap-3 backdrop-blur-sm">
+                    <i class="fas fa-info-circle"></i> More Info
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Episodes Section -->
+    <div class="px-4 md:px-12 pb-20 -mt-10 relative z-20" id="episodes">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-2xl font-bold text-white">Episodes</h2>
+            <span class="text-lg text-gray-400">Season 1</span>
+        </div>
+        
+        <div class="border-t-2 border-gray-800 pt-4"></div>
+
+        <!-- Episode 1 -->
+        <div class="flex flex-col md:flex-row gap-6 p-6 border-b border-gray-800 episode-hover rounded-lg transition-colors group">
+            <div class="w-full md:w-64 h-36 flex-shrink-0 relative rounded overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Ep 1">
+                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <i class="fas fa-play text-white text-3xl"></i>
+                </div>
+            </div>
+            <div class="flex-grow flex flex-col justify-center">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-xl font-bold">1. The Fundamentals (Ex 1-10)</h3>
+                    <span class="text-gray-400 text-sm">30m</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                    The journey begins. Covering data types, vectors, matrices, data frames, reading/writing files, database connections (SQLite), date manipulation, and factor handling.
+                </p>
+            </div>
+            <div class="flex items-center">
+                <!-- Added 'this' to the onclick handler for robustness -->
+                <button onclick="downloadFile(1, this)" class="w-12 h-12 rounded-full border-2 border-gray-500 flex items-center justify-center hover:border-white hover:bg-white/10 transition-all text-white" title="Download Code">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Episode 2 -->
+        <div class="flex flex-col md:flex-row gap-6 p-6 border-b border-gray-800 episode-hover rounded-lg transition-colors group">
+            <div class="w-full md:w-64 h-36 flex-shrink-0 relative rounded overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Ep 2">
+                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <i class="fas fa-play text-white text-3xl"></i>
+                </div>
+            </div>
+            <div class="flex-grow flex flex-col justify-center">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-xl font-bold">2. Statistical Inference (Ex 11-20)</h3>
+                    <span class="text-gray-400 text-sm">42m</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                    Diving deep into probabilities, T-tests, ANOVA, linear models, and regression analysis. The complexity increases as we handle missing data and power calculations.
+                </p>
+            </div>
+            <div class="flex items-center">
+                <button onclick="downloadFile(2, this)" class="w-12 h-12 rounded-full border-2 border-gray-500 flex items-center justify-center hover:border-white hover:bg-white/10 transition-all text-white" title="Download Code">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Episode 3 -->
+        <div class="flex flex-col md:flex-row gap-6 p-6 border-b border-gray-800 episode-hover rounded-lg transition-colors group">
+            <div class="w-full md:w-64 h-36 flex-shrink-0 relative rounded overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Ep 3">
+                <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <i class="fas fa-play text-white text-3xl"></i>
+                </div>
+            </div>
+            <div class="flex-grow flex flex-col justify-center">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="text-xl font-bold">3. Advanced Analytics (Ex 21-24)</h3>
+                    <span class="text-gray-400 text-sm">38m</span>
+                </div>
+                <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                    The season finale. Logistic regression, survival analysis with Kaplan-Meier curves, Poisson regression, and nonlinear curve fitting.
+                </p>
+            </div>
+            <div class="flex items-center">
+                <button onclick="downloadFile(3, this)" class="w-12 h-12 rounded-full border-2 border-gray-500 flex items-center justify-center hover:border-white hover:bg-white/10 transition-all text-white" title="Download Code">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="px-4 md:px-12 py-10 bg-black text-gray-500 text-sm mt-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex gap-4 mb-4 text-xl">
+                <i class="fab fa-facebook-f cursor-pointer hover:text-white"></i>
+                <i class="fab fa-github cursor-pointer hover:text-white"></i>
+                <i class="fab fa-linkedin cursor-pointer hover:text-white"></i>
+            </div>
+            <p>&copy; 2024 CodeFlix - R Programming Series</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.remove('bg-transparent', 'bg-gradient-to-b');
+                nav.classList.add('bg-black');
+            } else {
+                nav.classList.add('bg-transparent', 'bg-gradient-to-b');
+                nav.classList.remove('bg-black');
+            }
+        });
+
+        // ==========================================
+        // DATA STORAGE
+        // ==========================================
+        
+        const files = {
+            1: {
+                filename: "1to10programprint.R",
+                content: `# ==============================================================================
+# R PROGRAMMING PRACTICAL MANUAL - COMBINED EXERCISES (1 - 10)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# PRE-REQUISITES: PACKAGE INSTALLATION
+# Uncomment the lines below and run them once to install necessary packages.
+# ------------------------------------------------------------------------------
+# install.packages("jsonlite")
+# install.packages("DBI")
+# install.packages("RSQLite")
+# install.packages("tidyr")
+# install.packages("dplyr")
+# install.packages("forcats")
+
+# Load necessary libraries
+library(jsonlite)
+library(DBI)
+library(RSQLite)
+library(tidyr)
+library(dplyr)
+library(forcats)
+
+# ==============================================================================
+# EXERCISE 1: DATA IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 1: DATA IN R ---\\n")
+
+# 1. Create variables of different data types
+num_var <- 25.5
+int_var <- 10L
+char_var <- "R Programming"
+log_var <- TRUE
+
+print(num_var)
+print(int_var)
+print(char_var)
+print(log_var)
+
+# Check classes
+class(num_var)
+class(int_var)
+class(char_var)
+class(log_var)
+
+# 2. Create vectors
+num_vec <- c(10, 20, 30, 40)
+char_vec <- c("A", "B", "C")
+log_vec <- c(TRUE, FALSE, TRUE)
+
+print(num_vec)
+print(char_vec)
+print(log_vec)
+
+# 3. Create a list containing mixed data types
+my_list <- list(
+  age = 21,
+  name = "John",
+  marks = c(85, 90, 95),
+  pass = TRUE
+)
+print(my_list)
+
+# 4. Create a matrix
+my_matrix <- matrix(1:9, nrow = 3, ncol = 3)
+print(my_matrix)
+
+# 5. Create a data frame
+df <- data.frame(
+  Name = c("Arun", "Priya", "Kumar"),
+  Age = c(20, 21, 22),
+  Marks = c(85, 90, 88)
+)
+print(df)
+
+# 6. Nested list and flattening function
+nested_list <- list(
+  1,
+  2,
+  list(3, 4),
+  list(5, list(6, 7)),
+  8
+)
+
+flatten_list <- function(lst) {
+  result <- c()
+  for (item in lst) {
+    if (is.list(item)) {
+      result <- c(result, flatten_list(item))
+    } else {
+      result <- c(result, item)
+    }
+  }
+  return(result)
+}
+
+flat_vector <- flatten_list(nested_list)
+print(flat_vector)
+
+
+# ==============================================================================
+# EXERCISE 2: READING AND WRITING DATA IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 2: READING AND WRITING DATA ---\\n")
+
+# 1. Write and Read CSV
+student_data <- data.frame(
+  Name = c("Arun", "Priya", "Kumar"),
+  Age = c(20, 21, 22),
+  Marks = c(85, 90, 88)
+)
+write.csv(student_data, "student_data.csv", row.names = FALSE)
+read_data <- read.csv("student_data.csv")
+print(read_data)
+
+# 2. Write and Read Text File
+emp <- data.frame(
+  EmpID = c(101, 102, 103),
+  Salary = c(25000, 30000, 28000)
+)
+write.table(emp, "employee.txt", sep = "\\t", row.names = FALSE)
+emp_read <- read.table("employee.txt", sep = "\\t", header = TRUE)
+print(emp_read)
+
+# 3. Save and Load R Object
+save(student_data, file = "student_data.RData")
+rm(student_data) # Remove from environment to test loading
+load("student_data.RData")
+print(student_data)
+
+# 4. JSON Format
+write_json(student_data, "student_data.json", pretty = TRUE)
+json_data <- fromJSON("student_data.json")
+print(json_data)
+
+# 5. User Input (scan)
+# NOTE: This part requires interactive input. Uncomment to run.
+# cat("Enter 5 numbers:\\n")
+# num_vec_scan <- scan(n = 5)
+# print(num_vec_scan)
+
+
+# ==============================================================================
+# EXERCISE 3: R AND DATABASES
+# ==============================================================================
+cat("\\n--- EXERCISE 3: R AND DATABASES ---\\n")
+
+# 1. Connect to SQLite
+con <- dbConnect(SQLite(), "student.db")
+print("Database connected successfully")
+
+# 2. Create Table
+# Check if table exists first to avoid error on re-run
+if(dbExistsTable(con, "student")) dbRemoveTable(con, "student")
+
+dbExecute(con, "
+  CREATE TABLE student (
+    id INTEGER,
+    name TEXT,
+    age INTEGER,
+    marks INTEGER
+  )
+")
+
+# 3. Insert Records
+dbExecute(con, "
+  INSERT INTO student VALUES
+  (1, 'Arun', 20, 85),
+  (2, 'Priya', 21, 90),
+  (3, 'Kumar', 22, 88)
+")
+
+# 4. Retrieve Records
+result <- dbGetQuery(con, "SELECT * FROM student")
+print(result)
+
+# 5. Update Record
+dbExecute(con, "UPDATE student SET marks = 92 WHERE name = 'Arun'")
+
+# 6. Delete Record
+dbExecute(con, "DELETE FROM student WHERE id = 3")
+
+# 7. Display Final Table
+final_data <- dbGetQuery(con, "SELECT * FROM student")
+print(final_data)
+
+# 8. Close Connection
+dbDisconnect(con)
+print("Database connection closed")
+
+# 9. Local SQLite with Data Frame and Calculation
+sales_data <- data.frame(
+  ProductID = 1:10,
+  ProductName = c("Pen", "Pencil", "Eraser", "Scale", "Notebook",
+                  "Marker", "Folder", "File", "Stapler", "Glue"),
+  Quantity = c(50, 40, 30, 20, 60, 25, 15, 10, 35, 45),
+  Price = c(10, 5, 3, 8, 50, 20, 30, 25, 40, 15)
+)
+
+con_sales <- dbConnect(SQLite(), "sales.db")
+dbWriteTable(con_sales, "sales", sales_data, overwrite = TRUE)
+
+query <- "
+  SELECT ProductID, ProductName, Quantity, Price,
+  (Quantity * Price) AS TotalAmount
+  FROM sales
+  ORDER BY TotalAmount DESC
+  LIMIT 5
+"
+top_sales <- dbGetQuery(con_sales, query)
+print(top_sales)
+dbDisconnect(con_sales)
+
+
+# ==============================================================================
+# EXERCISE 4: DATE
+# ==============================================================================
+cat("\\n--- EXERCISE 4: DATES ---\\n")
+
+# 1. System Date
+current_date <- Sys.Date()
+print(current_date)
+
+# 2. System Time
+current_time <- Sys.time()
+print(current_time)
+
+# 3. Specific Date
+dob <- as.Date("2002-05-15")
+print(dob)
+
+# 4. Formatting
+date <- Sys.Date()
+print(format(date, "%d-%m-%Y"))
+print(format(date, "%B %d, %Y"))
+print(format(date, "%A"))
+
+# 5. Extract Day, Month, Year
+day <- format(date, "%d")
+month <- format(date, "%m")
+year <- format(date, "%Y")
+print(day)
+print(month)
+print(year)
+
+# 6. Date Difference
+date1 <- as.Date("2025-01-01")
+date2 <- as.Date("2025-12-31")
+difference <- difftime(date2, date1, units = "days")
+print(difference)
+
+# 7. Add/Subtract Days
+today <- Sys.Date()
+future_date <- today + 10
+past_date <- today - 5
+print(future_date)
+print(past_date)
+
+# 8. POSIXct
+dt <- as.POSIXct("2025-12-13 18:30:00")
+print(dt)
+
+# 9. Age Calculation
+person_data <- data.frame(
+  Name = c("Arun", "Priya", "Kumar", "Divya", "Ravi"),
+  BirthDate = as.Date(c("2010-05-12", "1998-08-25",
+                        "1987-03-10", "2005-11-02",
+                        "1975-06-18"))
+)
+today <- Sys.Date()
+person_data$Age <- as.numeric(difftime(today, person_data$BirthDate, units = "days")) %/% 365
+person_data$AgeGroup <- cut(
+  person_data$Age,
+  breaks = c(0, 18, 35, 60, Inf),
+  labels = c("0-18", "19-35", "36-60", "60+"),
+  right = TRUE
+)
+print(person_data)
+
+
+# ==============================================================================
+# EXERCISE 5: FACTORS IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 5: FACTORS ---\\n")
+
+# 1. Create Factor
+gender <- factor(c("Male", "Female", "Male", "Female"))
+print(gender)
+
+# 2. Display Levels
+print(levels(gender))
+
+# 3. Specific Levels
+grade <- factor(c("A", "B", "A", "C"), levels = c("A", "B", "C"))
+print(grade)
+
+# 4. Count Frequency
+print(summary(grade))
+
+# 5. Convert Character to Factor
+dept_char <- c("CSE", "ECE", "CSE", "EEE")
+dept_factor <- factor(dept_char)
+print(dept_factor)
+
+# 6. Change Levels
+levels(dept_factor) <- c("Computer Science", "Electronics", "Electrical")
+print(dept_factor)
+
+# 7. Ordered Factor
+rating <- factor(c("Good", "Excellent", "Average", "Good"),
+                 levels = c("Average", "Good", "Excellent"),
+                 ordered = TRUE)
+print(rating)
+
+# 8. Compare Ordered
+print(rating[1] > rating[3])
+
+# 9. Convert Factor
+factor_val <- factor(c("10", "20", "30"))
+print(as.character(factor_val))
+print(as.numeric(as.character(factor_val))) # Correct way to convert factor numbers
+
+# 10. Collapse Levels (fct_lump_n)
+department <- factor(c(
+  "CSE", "ECE", "EEE", "CSE", "CSE",
+  "IT", "MECH", "CIVIL", "ECE",
+  "CSE", "IT", "CIVIL"
+))
+dept_lumped <- fct_lump_n(department, n = 2)
+print(dept_lumped)
+print(table(dept_lumped))
+
+
+# ==============================================================================
+# EXERCISE 6: SUBSETTING IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 6: SUBSETTING ---\\n")
+
+# (a) Vector Subsetting
+num_vec <- c(10, 20, 30, 40, 50)
+print(num_vec[1])
+print(num_vec[3])
+print(num_vec[2:4])
+
+# (b) List Subsetting
+my_list <- list(
+  name = "Arun",
+  age = 20,
+  marks = c(85, 90, 88)
+)
+print(my_list$name)
+print(my_list[[2]])
+print(my_list$marks)
+
+# (c) Matrix Subsetting
+mat <- matrix(1:9, nrow = 3)
+print(mat[1, 2])
+print(mat[, 1])
+print(mat[2, ])
+
+# (d) Data Frame Subsetting
+student <- data.frame(
+  Name = c("Arun", "Priya", "Kumar"),
+  Age = c(20, 21, 22),
+  Marks = c(85, 90, 88)
+)
+print(student$Name)
+print(student[1, ])
+print(student[, 3])
+print(student[student$Marks > 85, ])
+
+# 2. Missing Values and Filtering
+student_data <- data.frame(
+  Name = c("Arun", "Priya", "Kumar", "Divya", "Ravi"),
+  Age = c(20, NA, 22, 21, NA),
+  Marks = c(85, 90, NA, 88, 70)
+)
+print(student_data)
+
+# Complete cases
+complete_data <- student_data[complete.cases(student_data), ]
+# Filter
+filtered_data <- complete_data[complete_data$Marks > 80, ]
+print(filtered_data)
+
+
+# ==============================================================================
+# EXERCISE 7: CHARACTER MANIPULATION IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 7: CHARACTER MANIPULATION ---\\n")
+
+text <- "R Programming"
+
+# 1. Number of Characters
+print(nchar(text))
+
+# 2. Convert Case
+print(toupper(text))
+print(tolower(text))
+
+# 3. Concatenation
+first <- "Data"
+second <- "Science"
+print(paste(first, second))
+print(paste0(first, second))
+
+# 4. Extract Substring
+print(substr(text, 1, 5))
+
+# 5. Replace Characters
+print(gsub("Programming", "Analysis", text))
+
+# 6. Pattern Matching
+print(grep("Pro", text))
+print(grepl("R", text))
+
+# 7. Extract Email Regex
+data <- data.frame(
+  Text = c(
+    "Contact us at info@example.com for details",
+    "Send mail to admin@college.edu or support@college.edu",
+    "No email mentioned here",
+    "Reach me at ravi.kumar123@gmail.com"
+  )
+)
+email_pattern <- "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}"
+emails <- regmatches(data$Text, gregexpr(email_pattern, data$Text))
+print(emails)
+
+
+# ==============================================================================
+# EXERCISE 8: DATA AGGREGATION IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 8: DATA AGGREGATION ---\\n")
+
+# 1. Aggregate by Category
+sales_data <- data.frame(
+  Department = c("CSE", "CSE", "ECE", "ECE", "IT", "IT"),
+  Sales = c(5000, 7000, 4000, 6000, 8000, 9000),
+  Units = c(50, 70, 40, 60, 80, 90)
+)
+print(sales_data)
+
+agg_data <- aggregate(
+  cbind(Sales, Units) ~ Department,
+  data = sales_data,
+  FUN = function(x) c(sum = sum(x), mean = mean(x))
+)
+print(agg_data)
+
+# 2. Aggregate by Week and Percentage Change
+sales_data_weekly <- data.frame(
+  Date = as.Date(c("2025-01-01", "2025-01-02", "2025-01-05", 
+                   "2025-01-08", "2025-01-10", "2025-01-15", "2025-01-16")),
+  Sales = c(1000, 1200, 800, 1500, 1700, 2000, 2200)
+)
+sales_data_weekly$Week <- format(sales_data_weekly$Date, "%Y-%U")
+
+weekly_sales <- aggregate(Sales ~ Week, data = sales_data_weekly, sum)
+
+# Calculate percentage change (handling the first NA)
+pct_change <- diff(weekly_sales$Sales) / head(weekly_sales$Sales, -1) * 100
+weekly_sales$Pct_Change <- c(NA, pct_change)
+print(weekly_sales)
+
+
+# ==============================================================================
+# EXERCISE 9: RESHAPING DATA - BASICS IN R
+# ==============================================================================
+cat("\\n--- EXERCISE 9: RESHAPING DATA ---\\n")
+
+# 1. Wide to Long and Back
+student_marks <- data.frame(
+  Name = c("Arun", "Priya", "Kumar"),
+  Maths = c(85, 90, 88),
+  Science = c(80, 92, 84),
+  English = c(78, 88, 86)
+)
+print(student_marks)
+
+# Convert Wide to Long
+long_data <- pivot_longer(
+  student_marks,
+  cols = c(Maths, Science, English),
+  names_to = "Subject",
+  values_to = "Marks"
+)
+print(long_data)
+
+# Convert Long to Wide
+wide_data <- pivot_wider(
+  long_data,
+  names_from = Subject,
+  values_from = Marks
+)
+print(wide_data)
+
+# 2. Reshape and Fill Missing Values
+long_data_missing <- data.frame(
+  Name = c("Arun", "Arun", "Priya", "Priya", "Kumar"),
+  Subject = c("Maths", "Science", "Maths", "English", "Science"),
+  Marks = c(85, NA, 90, 88, 84)
+)
+print(long_data_missing)
+
+wide_data_missing <- pivot_wider(
+  long_data_missing,
+  names_from = Subject,
+  values_from = Marks
+)
+
+wide_filled <- wide_data_missing %>%
+  mutate(across(where(is.numeric), ~ ifelse(is.na(.), mean(., na.rm = TRUE), .)))
+
+print(wide_filled)
+
+
+# ==============================================================================
+# EXERCISE 10: THE R ENVIRONMENT
+# ==============================================================================
+cat("\\n--- EXERCISE 10: THE R ENVIRONMENT ---\\n")
+
+# 1. Creating and Managing Objects
+x <- 10
+y <- 20
+name <- "R Programming"
+
+print(x)
+print(y)
+print(name)
+
+# List objects
+print(ls())
+
+# Structure
+str(name)
+
+# Remove specific object
+rm(x)
+print(ls())
+
+# Clear environment (Careful, this wipes everything!)
+# rm(list = ls()) 
+# print(ls())
+
+# 2. Multiple Environments
+env1 <- new.env()
+env1$a <- 10
+env1$b <- rnorm(1000)
+
+env2 <- new.env()
+env2$x <- "R Programming"
+env2$y <- rnorm(5000)
+
+print(ls(env1))
+print(ls(env2))
+
+print(env1$a)
+print(length(env1$b))
+print(env2$x)
+
+
+print(length(env2$y))
+
+print(object.size(env1$b))
+print(object.size(env2$y))
+
+rm(b, envir = env1)
+print(ls(env1))
+
+rm(env2)
+gc()
+print("All Exercises Completed Successfully.")
+`
+            },
+            2: {
+                filename: "11 to 20.R",
+                content: `# =======================================================
+# EXERCISE 11 PROBABILITY AND DISTRIBUTIONS
+# =======================================================
+
+# Binomial probability
+dbinom(3, size = 10, prob = 0.5)
+
+# Poisson probability
+dpois(2, lambda = 3)
+
+# Normal cumulative probability
+pnorm(60, mean = 50, sd = 10)
+
+# Random values
+rbinom(5, size = 10, prob = 0.5)
+rpois(5, lambda = 3)
+rnorm(5, mean = 50, sd = 10)
+
+# Set plotting area
+par(mfrow = c(2,3)) #2 rows, 3 columns
+
+# BINOMIAL DISTRIBUTION
+x_bin <- 0:10
+size <- 10
+prob <- 0.5
+
+# PDF (PMF)
+plot(x_bin, dbinom(x_bin, size, prob),
+     type = "h", lwd = 2,
+     main = "Binomial PDF",
+     xlab = "x", ylab = "Probability")
+
+# CDF
+plot(x_bin, pbinom(x_bin, size, prob),
+     type = "s", lwd = 2,
+     main = "Binomial CDF",
+     xlab = "x", ylab = "Cumulative Probability")
+
+# POISSON DISTRIBUTION
+x_pois <- 0:15
+lambda <- 5
+
+# PDF (PMF)
+plot(x_pois, dpois(x_pois, lambda),
+     type = "h", lwd = 2,
+     main = "Poisson PDF",
+     xlab = "x", ylab = "Probability")
+
+# CDF
+plot(x_pois, ppois(x_pois, lambda),
+     type = "s", lwd = 2,
+     main = "Poisson CDF",
+     xlab = "x", ylab = "Cumulative Probability")
+
+# NORMAL DISTRIBUTION
+x_norm <- seq(20, 80, by = 1)
+mean <- 50
+sd <- 10
+
+# PDF
+plot(x_norm, dnorm(x_norm, mean, sd),
+     type = "l", lwd = 2,
+     main = "Normal PDF",
+     xlab = "x", ylab = "Density")
+
+# CDF
+plot(x_norm, pnorm(x_norm, mean, sd),
+     type = "l", lwd = 2,
+     main = "Normal CDF",
+     xlab = "x", ylab = "Cumulative Probability")
+
+# =======================================================
+# EXERCISE 12 DESCRIPTIVE STATISTICS AND GRAPHICS
+# =======================================================
+
+# Creating a numeric dataset
+data <- c(45, 50, 55, 60, 65, 70, 75, 80, 85, 90)
+
+# Descriptive statistics
+mean_value <- mean(data)
+median_value <- median(data)
+variance_value <- var(data)
+sd_value <- sd(data)
+min_value <- min(data)
+max_value <- max(data)
+
+# Mode function
+mode_function <- function(x) {
+  uniq <- unique(x)
+  uniq[which.max(tabulate (match(x, uniq)))]
+}
+mode_value <- mode_function(data)
+
+# Display statistics
+mean_value
+median_value
+mode_value
+variance_value
+sd_value
+min_value
+max_value
+
+# Graphics
+hist(data, main = "Histogram of Data", xlab = "Values")
+barplot(data, main = "Bar Chart", xlab = "Index", ylab = "Values")
+boxplot(data, main = "Boxplot of Data")
+pie(data, main = "Pie Chart of Data")
+
+# Create sample data
+student_data <- data.frame(
+  Group = factor(c("A", "A", "A", "B", "B", "B")),
+  Marks = c(78, 85, 90, 65, 70, 75),
+  Attendance = c(85, 88, 92, 80, 82, 84)
+)
+
+# Custom summary table grouped by factor
+summary_table <- aggregate(
+  cbind(Marks, Attendance) ~ Group,
+  data = student_data,
+  FUN = function(x) c(
+    Mean = mean(x),
+    Median = median(x),
+    SD = sd(x),
+    IQR = IQR(x)
+  )
+)
+
+# View summary table
+summary_table
+
+# =======================================================
+# EXERCISE 13 ONE- AND TWO-SAMPLE TESTS
+# =======================================================
+
+# Sample data
+marks <- c(68, 70, 72, 65, 74, 71, 69, 73)
+
+# Perform one-sample t-test
+one_sample_test <- t.test(marks, mu=70)
+
+# Display result
+one_sample_test
+
+#Two independent samples
+group_A <- c(65, 70, 75, 68, 72)
+group_B <- c(60, 62, 65, 63, 61)
+
+# Perform two-sample t-test
+two_sample_test <- t.test(group_A, group_B)
+
+# Display result
+two_sample_test
+
+#Two independent samples
+group_A <- c(65, 70, 75, 68, 72, 74, 69)
+group_B <- c(60, 62, 65, 63, 61, 64, 66)
+
+#1. ---------Normality Test (Shapiro-Wilk)-----
+shapiro_A <- shapiro.test(group_A)
+shapiro_B <- shapiro.test(group_B)
+shapiro_A
+shapiro_B
+
+#2. --------Equality of Variance Test---------
+var_test <- var.test(group_A, group_B)
+var_test
+
+#3. --------Two-Sample t-test-----------
+# Use var.equal based on variance test result
+t_test_result <- t.test(group_A, group_B, var.equal = TRUE)
+t_test_result
+
+# =======================================================
+# EXERCISE 14 REGRESSION AND CORRELATION
+# =======================================================
+
+# Creating sample data
+Hours_Studied <- c(2, 3, 4, 5, 6, 7, 8)
+Marks <- c(50, 55, 60, 65, 70, 75, 80)
+
+# Correlation
+correlation <- cor(Hours_Studied, Marks)
+correlation
+
+# Linear Regression Model
+model <- lm(Marks ~ Hours_Studied)
+summary(model)
+
+# Scatter plot with regression line
+plot(Hours_Studied, Marks,
+     main = "Regression and Correlation",
+     xlab = "Hours Studied",
+     ylab = "Marks")
+abline(model, lwd=2)
+
+# Sample data
+Hours_Studied <- c(2, 3, 4, 5, 6, 7, 8)
+Marks <- c(50, 55, 60, 65, 70, 75, 80)
+
+# Create data frame
+df <- data.frame(Hours_Studied, Marks)
+
+#Calculate correlation
+corr_value <- cor(df$Hours_Studied, df$Marks)
+
+# Fit regression model
+model <- lm(Marks ~ Hours_Studied, data = df)
+
+# Scatterplot with regression line and confidence interval
+plot(df$Hours_Studied, df$Marks,
+     main = paste("Scatterplot with Regression Line\\nCorrelation =",
+                  round(corr_value, 2)),
+     xlab = "Hours Studied",
+     ylab = "Marks",
+     pch = 16)
+
+#Add regression line
+abline(model, lwd = 2)
+
+#Add confidence interval
+new_x <- data.frame(Hours_Studied = seq(min(df$Hours_Studied),
+                                        max(df$Hours_Studied), length.out = 100))
+
+pred <- predict(model, new_x, interval = "confidence")
+
+lines(new_x$Hours_Studied, pred[, "lwr"], lty = 2)
+lines(new_x$Hours_Studied, pred[, "upr"], lty = 2)
+
+# =======================================================
+# EXERCISE 15 ANALYSIS OF VARIANCE AND THE KRUSKAL-WALLIS TEST
+# =======================================================
+
+# Sample data
+score <- c(55, 60, 65, 58, 62,
+           70, 72, 68, 75, 73,
+           80, 82, 78, 85, 83)
+group <- factor(rep(c("Group_A", "Group_B", "Group_C"), each = 5))
+data <- data.frame(score, group)
+
+# One-Way ANOVA
+anova_result <- aov(score ~ group, data = data)
+summary(anova_result)
+
+#Kruskal-Wallis Test
+kruskal_result <- kruskal.test(score ~ group, data = data)
+kruskal_result
+
+# Sample data
+score <- c(55, 60, 65, 58, 62,
+           70, 72, 68, 75, 73,
+           80, 82, 78, 85, 83)
+group <- factor(rep(c("Group_A", "Group_B", "Group_C"), each = 5))
+data <- data.frame(score, group)
+
+#-------1. One-Way ANOVA---------
+anova_model <- aov(score ~ group, data = data)
+summary(anova_model)
+
+#------2. Post-hoc Test: Tukey HSD-------
+tukey_result <- TukeyHSD(anova_model)
+tukey_result
+
+# =======================================================
+# EXERCISE 16 TABULAR DATA
+# =======================================================
+
+# Creating a data frame (tabular data)
+student_data <- data.frame(
+  RollNo = c(101, 102, 103, 104),
+  Name = c("Arun", "Priya", "Kumar", "Divya", "Age"),
+  Age = c(20, 21, 19, 22),
+  Marks = c(78, 85, 72, 90)
+)
+
+# View data
+student_data
+
+# Structure of data
+str(student_data)
+
+# Summary of data
+summary(student_data)
+
+#Access specific column
+student_data$Marks
+
+#Add new column
+student_data$Result <- ifelse(student_data$Marks >= 75, "Pass", "Fail")
+
+# Filter students with marks above 80
+high_scorers <- student_data[student_data$Marks > 80, ]
+high_scorers
+
+# Create categorical data
+Gender <- c("Male", "Male", "Female", "Female", "Male",
+            "Female", "Male", "Female", "Male", "Female")
+Preference <- c("Yes", "No", "Yes", "Yes", "No",
+                "No", "Yes", "No", "Yes", "No")
+
+# Create data frame
+data <- data.frame(Gender, Preference)
+
+# Create cross-tabulation
+tab <- table(data$Gender, data$Preference)
+tab
+
+# Perform Chi-squared test
+chi_result <- chisq.test(tab)
+chi_result
+
+# Extract standardized residuals
+chi_result$stdres
+
+# =======================================================
+# EXERCISE 17 POWER AND THE COMPUTATION OF SAMPLE SIZE
+# =======================================================
+
+# Power Calculation (Given Sample Size)
+# Calculate power of a one-sample t-test
+power_result <- power.t.test(
+  n = 30, # sample size
+  delta = 5, # effect size (difference in means)
+  sd = 10, # standard deviation
+  sig.level = 0.05,
+  type = "one.sample"
+)
+power_result
+
+# Sample Size Calculation (Given Power)
+# Calculate required sample size
+sample_size_result <- power.t.test(
+  power = 0.80, #desired power
+  delta = 5, # effect size
+  sd = 10, #standard deviation
+  sig.level = 0.05,
+  type = "one.sample"
+)
+sample_size_result
+
+# Number of predictors
+predictors <- 5
+
+# Events per variable (EPV rule)
+epv <- 10
+
+# Required number of events
+events_required <- predictors * epv
+
+#Assume event rate = 50%
+event_rate <- 0.5
+
+# Total sample size
+total_sample_size <- events_required / event_rate
+events_required
+total_sample_size
+
+# =======================================================
+# EXERCISE 18 ADVANCED DATA HANDLING
+# =======================================================
+
+# Create a data frame with missing values
+data <- data.frame(
+  ID = 1:6,
+  Name = c("Arun", "Priya", "Kumar", "Divya", "Ravi", "Sneha"),
+  Age = c(20, 21, NA, 22, 23, NA),
+  Marks = c(78, 85, 72, NA, 88, 90),
+  Department = c("CS", "IT", "CS", "IT", "CS", "IT")
+)
+
+# View data
+data
+
+#-------Handle missing values----------
+data$Age[is.na(data$Age)] <- mean(data$Age, na.rm = TRUE)
+data$Marks[is.na(data$Marks)] <- mean(data$Marks, na.rm = TRUE)
+
+#----Create new derived variable---------
+data$Result <- ifelse(data$Marks >= 75, "Pass", "Fail")
+
+#------Filter data----------
+high_scorers <- data[data$Marks > 80, ]
+
+#------Aggregate data--------
+aggregate (Marks ~ Department, data = data, mean)
+
+# Create sample data with missing values
+data <- data.frame(
+  Age = c(20, 21, NA, 23, NA),
+  Marks = c(78, NA, 85, 90, NA),
+  Gender = factor(c("Male", NA, "Female", "Female", NA)),
+  Passed = c(TRUE, NA, TRUE, FALSE, NA)
+)
+
+# Function to compute mode
+get_mode <- function(x) {
+  ux <- na.omit(x)
+  ux[which.max(tabulate (match(ux, ux)))]
+}
+
+# Function to impute missing values based on variable type
+impute_missing <- function(df) {
+  for (col in names(df)) {
+    if (is.numeric(df[[col]])) {
+      df[[col]][is.na(df[[col]])] <- mean(df[[col]], na.rm = TRUE)
+    } else if (is.factor(df[[col]]) || is.character(df[[col]])) {
+      df[[col]][is.na(df[[col]])] <- get_mode(df[[col]])
+    } else if (is.logical(df[[col]])) {
+      df[[col]][is.na(df[[col]])] <- FALSE
+    }
+  }
+  return(df)
+}
+
+#Apply imputation
+imputed_data <- impute_missing(data)
+
+# Display results
+data
+imputed_data
+
+# =======================================================
+# EXERCISE 19 MULTIPLE REGRESSION
+# =======================================================
+
+# Creating sample data
+Hours_Studied <- c(2, 3, 4, 5, 6, 7, 8)
+Attendance <- c(60, 65, 70, 75, 80, 85, 90)
+Marks <- c(50, 55, 60, 65, 70, 75, 80)
+
+# Create data frame
+data <- data.frame(Hours_Studied, Attendance, Marks)
+
+# Fit multiple regression model
+model <- lm(Marks ~ Hours_Studied + Attendance, data = data)
+
+# Display summary
+summary(model)
+
+# Install and load car package (run install only once)
+# install.packages("car")
+library(car)
+
+# Sample data
+Hours_Studied <- c(2, 3, 4, 5, 6, 7, 8, 6, 5, 4)
+Attendance <- c(60, 65, 70, 75, 80, 85, 90, 82, 78, 72)
+Assignments <- c(5, 6, 7, 8, 9, 10, 10, 9, 8, 7)
+Marks <- c(50, 55, 60, 65, 70, 75, 80, 73, 68, 62)
+
+# Create data frame
+data <- data.frame(Hours_Studied, Attendance, Assignments, Marks)
+
+#--------Multiple Regression Model-------
+model <- lm(Marks ~ Hours_Studied + Attendance + Assignments, data = data)
+
+# Model summary
+summary(model)
+
+#------ Variance Inflation Factor (VIF)-------------
+vif_values <- vif(model)
+vif_values
+
+# =======================================================
+# EXERCISE 20 LINEAR MODELS
+# =======================================================
+
+# Sample data
+Hours_Studied <- c(1, 2, 3, 4, 5, 6, 7)
+Marks <- c(45, 50, 55, 60, 65, 70, 75)
+
+# Create data frame
+data <- data.frame(Hours_Studied, Marks)
+
+# Fit linear model
+model <- lm(Marks ~ Hours_Studied, data = data)
+
+# Display model summary
+summary(model)
+
+# Predict marks for new data
+new_data <- data.frame(Hours_Studied = c(8, 9))
+predict(model, new_data)
+
+# Set seed for reproducibility
+set.seed(123)
+
+# Generate predictor
+x <- 1:100
+
+# Generate heteroscedastic errors (variance increases with x)
+error <- rnorm(100, mean = 0, sd = x*0.2)
+
+# Generate response variable
+y <- 5 + 2*x + error
+
+# Create data frame
+data <- data.frame(x, y)
+
+# Fit linear model
+model <- lm(y ~ x, data = data)
+
+# Summary of model
+summary(model)
+
+# Diagnostic plots
+par(mfrow = c(2, 2))
+plot(model)
+par(mfrow = c(1, 1))
+`
+            },
+            3: {
+                filename: "21 to 24.R",
+                content: `# =======================================================
+# EXERCISE 21 LOGISTIC REGRESSION
+# =======================================================
+
+# Sample data
+Hours_Studied <- c(2, 4, 6, 8, 3, 5, 7, 9)
+Attendance <- c(60, 65, 70, 85, 62, 68, 75, 90)
+
+# Binary outcome: Pass (1) or Fail (0)
+Pass <- c(0, 0, 1, 1, 0, 1, 1, 1)
+
+# Create data frame
+data <- data.frame(Hours_Studied, Attendance, Pass)
+
+# Fit logistic regression model
+model <- glm(Pass ~ Hours_Studied + Attendance,
+             data = data,
+             family = binomial)
+
+# Model summary
+summary(model)
+
+# Predicted probabilities
+data$Predicted_Prob <- predict(model, type = "response")
+
+# Classify using threshold 0.5
+data$Predicted_Class <- ifelse(data$Predicted_Prob >= 0.5, 1, 0)
+
+# Display results
+data
+
+#Actual and Predicted values
+actual <- c(1, 0, 1, 1, 0, 1, 0, 0, 1, 0)
+predicted <- c(1, 0, 1, 0, 0, 1, 0, 1, 1, 0)
+
+# Create confusion matrix
+conf_matrix <- table(Actual = actual, Predicted = predicted)
+conf_matrix
+
+# Extract values
+TP <- conf_matrix["1", "1"]
+TN <- conf_matrix["0", "0"]
+FP <- conf_matrix["0", "1"]
+FN <- conf_matrix["1", "0"]
+
+# Calculate metrics
+precision <- TP / (TP + FP)
+recall <- TP / (TP + FN)
+f1_score <- 2 * precision * recall / (precision + recall)
+
+# Display results
+precision
+recall
+f1_score
+
+# =======================================================
+# EXERCISE 22 - SURVIVAL ANALYSIS
+# =======================================================
+
+# Load survival package
+# install.packages("survival") # run once if not installed
+library(survival)
+
+# Sample survival data
+time <- c(5, 8, 12, 6, 10, 15, 9, 4, 11, 14)
+status <- c(1, 1, 0, 1, 0, 1, 1, 1, 0, 1)
+
+#status: 1 = event occurred, 0 = censored
+
+#Create data frame
+surv_data <- data.frame(time, status)
+
+# Create survival object
+surv_object <- Surv(time = surv_data$time, event = surv_data$status)
+
+# Fit Kaplan-Meier model
+km_fit <- survfit(surv_object ~ 1)
+
+# Display survival summary
+summary(km_fit)
+
+# Plot survival curve
+plot(km_fit,
+     xlab = "Time",
+     ylab = "Survival Probability",
+     main = "Kaplan-Meier Survival Curve",
+     col = "blue",
+     lwd = 2)
+
+# Load survival package
+# install.packages("survival") # run once if needed
+library(survival)
+
+# Sample survival data with gender
+time <- c(5, 8, 12, 6, 10, 15, 9, 4, 11, 14)
+status <- c(1, 1, 0, 1, 0, 1, 1, 1, 0, 1) # 1 = event, 0 = censored
+gender <- c("Male", "Female", "Male", "Female",
+            "Male", "Female", "Male", "Female",
+            "Male", "Female")
+
+# Create data frame
+surv_data <- data.frame(time, status, gender)
+
+# Create survival object
+surv_object <- Surv(time = surv_data$time, event = surv_data$status)
+
+# Fit Kaplan-Meier model stratified by gender
+km_gender <- survfit(surv_object ~ gender, data = surv_data)
+
+# Summary of survival estimates
+summary(km_gender)
+
+# Plot survival curves
+plot(km_gender,
+     col = c("blue", "red"),
+     lwd = 2,
+     xlab = "Time",
+     ylab = "Survival Probability",
+     main = "Kaplan-Meier Survival Curves by Gender")
+
+legend("topright",
+       legend = levels(as.factor(gender)),
+       col = c("blue", "red"),
+       lwd = 2)
+
+# =======================================================
+# EXERCISE 23 RATES AND POISSON REGRESSION
+# =======================================================
+
+# Sample data
+Events <- c(3, 7, 2, 9, 4, 6, 8, 5)
+Exposure <- c(10, 12, 8, 15, 9, 11, 14, 10) # time at risk
+AgeGroup <- c("Young", "Middle", "Young", "Old",
+              "Middle", "Young", "Old", "Middle")
+
+# Create data frame
+rate_data <- data.frame(Events, Exposure, AgeGroup)
+
+#Calculate crude event rates
+rate_data$Rate <- rate_data$Events / rate_data$Exposure
+rate_data
+
+# Fit Poisson regression model with exposure offset
+poisson_model <- glm(
+  Events ~ AgeGroup + offset(log(Exposure)),
+  family = poisson,
+  data = rate_data
+)
+
+# Model summary
+summary(poisson_model)
+
+# Calculate rate ratios (exponentiated coefficients)
+exp(coef(poisson_model))
+
+# Load required packages
+# install.packages("MASS") # run once if needed
+library(MASS)
+
+# Sample count data with exposure
+Events <- c(3, 7, 2, 9, 4, 6, 8, 5, 12, 10)
+Exposure <- c(10, 12, 8, 15, 9, 11, 14, 10, 16, 15)
+Group <- c("A", "B", "A", "C", "B", "A", "C", "B", "C", "C")
+
+#Create data frame
+data <- data.frame(Events, Exposure, Group)
+
+# ------Poisson Regression Model---------
+poisson_model <- glm(
+  Events ~ Group + offset(log(Exposure)),
+  family = poisson,
+  data = data
+)
+summary(poisson_model)
+
+# ------Negative Binomial Model---------
+nb_model <- glm.nb(
+  Events ~ Group + offset(log(Exposure)),
+  data = data
+)
+summary(nb_model)
+
+#-------Compare models using AIC-----
+AIC(poisson_model, nb_model)
+
+# =======================================================
+# EXERCISE 24 NONLINEAR CURVE FITTING
+# =======================================================
+
+# Generate nonlinear data
+set.seed(123)
+x <- seq(1, 10, length.out = 20)
+y <- 5 * exp(0.3 * x) + rnorm(20, mean = 0, sd = 5)
+
+# Create data frame
+data <- data.frame(x, y)
+
+# Fit nonlinear exponential model
+nls_model <- nls(
+  y ~ a * exp(b * x),
+  data = data,
+  start = list(a = 1, b = 0.1)
+)
+
+# Model summary
+summary(nls_model)
+
+# Predicted values
+data$y_fitted <- predict(nls_model)
+
+# Plot observed vs fitted
+plot(data$x, data$y,
+     main = "Nonlinear Curve Fitting (Exponential Model)",
+     xlab = "x",
+     ylab = "y",
+     pch = 16)
+lines(data$x, data$y_fitted, col = "red", lwd = 2)
+
+# Generate exponential decay data
+set.seed(123)
+x <- seq(0, 10, length.out = 20)
+y <- 100 * exp(-0.4 * x) + rnorm(20, mean = 0, sd = 3)
+
+# Create data frame
+data <- data.frame(x, y)
+
+# Fit exponential decay model using nls()
+decay_model <- nls(
+  y ~ a * exp(-b * x),
+  data = data,
+  start = list(a = 90, b = 0.3)
+)
+
+# Model summary
+summary(decay_model)
+
+#Predicted values
+data$y_fitted <- predict(decay_model)
+
+# Plot observed and fitted values
+plot(data$x, data$y,
+     main = "Exponential Decay Model",
+     xlab = "x",
+     ylab = "y",
+     pch = 16)
+lines(data$x, data$y_fitted, col = "red", lwd = 2)
+`
+            }
+        };
+
+        // Download Function
+        function downloadFile(id, btnElement) {
+            try {
+                const file = files[id];
+                if (!file) {
+                    console.error("File not found for ID:", id);
+                    return;
+                }
+
+                // Create a Blob from the code content
+                const blob = new Blob([file.content], { type: 'text/plain' });
+                
+                // Create a link element
+                const link = document.createElement('a');
+                
+                // Create a URL for the blob
+                link.href = window.URL.createObjectURL(blob);
+                
+                // Set the download filename
+                link.download = file.filename;
+                
+                // Append to body (required for Firefox)
+                document.body.appendChild(link);
+                
+                // Trigger click
+                link.click();
+                
+                // Clean up
+                document.body.removeChild(link);
+                
+                // Visual feedback
+                if (btnElement) {
+                    const originalHTML = btnElement.innerHTML;
+                    btnElement.innerHTML = '<i class="fas fa-check"></i>';
+                    btnElement.classList.add('bg-green-600', 'border-green-600');
+                    
+                    setTimeout(() => {
+                        btnElement.innerHTML = originalHTML;
+                        btnElement.classList.remove('bg-green-600', 'border-green-600');
+                    }, 2000);
+                }
+            } catch (error) {
+                console.error("Download failed:", error);
+                alert("Download failed. Please try again.");
+            }
+        }
+    </script>
+</body>
+</html>
